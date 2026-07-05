@@ -1,0 +1,243 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #fff8f0 0%, #fffdf9 100%);
+  color: #2b2b2b;
+}
+
+.app {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 32px 20px 50px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  border-radius: 26px;
+  padding: 32px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.09);
+}
+
+.hero-badge {
+  display: inline-block;
+  background: #b83227;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: 42px;
+  color: #7a1f17;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 17px;
+  color: #5f3a34;
+}
+
+.pizza-illustration {
+  font-size: 96px;
+  line-height: 1;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
+}
+
+h2 {
+  margin-top: 35px;
+  margin-bottom: 14px;
+  color: #7a1f17;
+  border-bottom: 3px solid #f4b183;
+  padding-bottom: 8px;
+}
+
+h3 {
+  margin-top: 0;
+  color: #b83227;
+}
+
+section {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  margin: 22px 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+  border: 1px solid #f3e6dc;
+}
+
+.menu-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.menu-boxes > div {
+  background: #fff7f2;
+  border: 1px solid #f2ddd2;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #4a2b24;
+}
+
+select,
+input {
+  width: 100%;
+  max-width: 520px;
+  padding: 12px 14px;
+  border: 1px solid #d8c6bc;
+  border-radius: 12px;
+  font-size: 15px;
+  background: #fffdfb;
+  color: #2b2b2b;
+}
+
+select:focus,
+input:focus {
+  outline: none;
+  border-color: #f08a5d;
+  box-shadow: 0 0 0 3px rgba(240, 138, 93, 0.18);
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-top: 14px;
+  margin-right: 8px;
+  background: linear-gradient(135deg, #d6453d, #b83227);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+  box-shadow: 0 6px 14px rgba(184, 50, 39, 0.18);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.96;
+}
+
+button:disabled {
+  background: #bdbdbd;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.error {
+  background: #ffe8e8;
+  color: #9b1c1c;
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 12px;
+  border: 1px solid #f5b5b5;
+}
+
+.success {
+  background: #e8f8ea;
+  color: #216e39;
+  padding: 16px;
+  border-radius: 14px;
+  margin-top: 12px;
+  border: 1px solid #bde2c4;
+}
+
+.discount-box {
+  background: #e8f8ea;
+  color: #216e39;
+  border: 1px solid #bde2c4;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 14px 0;
+}
+
+.toppings-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  max-width: 760px;
+}
+
+.topping-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff7f2;
+  border: 1px solid #f2ddd2;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.topping-item input {
+  width: auto;
+  margin: 0;
+}
+
+.cart-item,
+.order-card {
+  border: 1px solid #f0ddd2;
+  background: #fffaf6;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+
+[data-testid="cart"] {
+  background: #fffefc;
+}
+
+[data-testid="order-summary-panel"] {
+  background: #fffdf8;
+}
+
+[data-testid="order-confirmation"] {
+  background: #f4fff6;
+}
+
+[data-testid="employee-orders"],
+[data-testid="delivery-orders"] {
+  background: #fffaf5;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .pizza-illustration {
+    font-size: 72px;
+  }
+
+  section {
+    padding: 18px;
+  }
+
+  .menu-boxes {
+    grid-template-columns: 1fr;
+  }
+}
