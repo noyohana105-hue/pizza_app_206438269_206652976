@@ -53,6 +53,13 @@ pizza_app_206438269/
 │       └── style.css
 └── README.md
 ```
+## Additional Documentation Files
+
+The project also includes:
+
+- `TESTING.md` - manual testing instructions
+- `API_EXAMPLES.md` - examples of API requests and responses
+- `.env.example` - example environment configuration
 
 ## How to Run the Server
 
