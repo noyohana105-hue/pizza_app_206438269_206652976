@@ -5,15 +5,12 @@ import "./style.css";
 const API_URL = "http://localhost:3001/api";
 
 /*
-  Personal business rules:
-  Rule 6:
-  Cannot order the same pizza in the same size more than twice.
-
+  Active personal business rule:
   Rule 9:
   If the order has 3 pizzas or more, the server gives 5% discount
   on base pizza prices only.
 */
-const PERSONAL_RULES = [6, 9];
+const PERSONAL_RULES = [9];
 
 function App() {
   const [menu, setMenu] = useState(null);
@@ -110,23 +107,11 @@ function App() {
     });
   }
 
-  function countSamePizzaAndSize(pizzaId, sizeId) {
-    return cart.filter((item) => item.pizzaId === pizzaId && item.sizeId === sizeId).length;
-  }
-
   function addPizzaToCart() {
     setError("");
 
     if (!selectedPizzaId || !selectedSizeId) {
       setError("Please choose pizza and size.");
-      return;
-    }
-
-    if (
-      PERSONAL_RULES.includes(6) &&
-      countSamePizzaAndSize(selectedPizzaId, selectedSizeId) >= 2
-    ) {
-      setError("Personal rule: You cannot order the same pizza in the same size more than twice.");
       return;
     }
 
@@ -140,7 +125,7 @@ function App() {
       toppings.reduce((sum, topping) => sum + topping.price, 0);
 
     const cartItem = {
-      localId: Date.now(),
+      localId: Date.now() + Math.random(),
       pizzaId: pizza.id,
       pizzaName: pizza.name,
       sizeId: size.id,
@@ -462,11 +447,7 @@ function App() {
           <p>Order ID: {confirmation.id}</p>
           <p>Status: {confirmation.status}</p>
           <p>Payment Status: {confirmation.paymentStatus}</p>
-          <p>Pizza Base Subtotal: ₪{confirmation.pizzaBaseSubtotal}</p>
-          <p>Size And Topping Subtotal: ₪{confirmation.sizeAndToppingSubtotal}</p>
-          <p>Subtotal Before Discount: ₪{confirmation.subtotalBeforeDiscount}</p>
           <p>Discount: ₪{confirmation.discount}</p>
-          <p>Delivery Fee: ₪{confirmation.deliveryFee}</p>
           <p>Total Price From Server: ₪{confirmation.totalPrice}</p>
         </section>
       )}

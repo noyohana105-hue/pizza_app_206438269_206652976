@@ -27,7 +27,6 @@ Expected result:
   - Onion
   - Extra Cheese
 
----
 
 ### 2. Create New Order
 
@@ -61,7 +60,6 @@ Expected result:
 - The payment status is `paid`.
 - The total price is calculated by the server.
 
----
 
 ### 3. Track Order Status
 
@@ -74,7 +72,6 @@ Expected result:
 - The system shows the current status of the order.
 - The status should be `new`, `preparing`, `ready`, or `delivered`.
 
----
 
 ## Employee Tests
 
@@ -210,24 +207,3 @@ Expected result:
 - The server applies a 5% discount.
 - The discount applies only to the base price of the pizzas.
 - The discount does not apply to size additions or toppings.
-
----
-
-### 13. Rola's Personal Rule - Digit 6
-
-Rola's ID is `206652976`, so the last digit is `6`.
-
-Rule:
-
-```text
-It is not possible to order the same pizza in the same size more than twice in the same order.
-```
-
-Test:
-
-- Add the same pizza with the same size more than twice.
-
-Expected result if this rule is enabled:
-
-- The server returns status code `400`.
-- The order is not saved.
